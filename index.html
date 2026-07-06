@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subhadip | Video Editor & Motion Graphics Artist</title>
+    <meta name="description" content="Portfolio of Subhadip — a creative video editor and motion graphics artist crafting cinematic stories and stunning visual effects.">
+    <meta name="keywords" content="video editor, motion graphics, Subhadip, portfolio, VFX, post-production, after effects">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-logo">
+            <span class="logo-bracket">&lt;</span>S<span class="logo-highlight">ubhadip</span><span class="logo-bracket">/&gt;</span>
+        </a>
+        <div class="nav-links" id="navLinks">
+            <a href="#home" class="nav-link active" data-text="Home">Home</a>
+            <a href="#about" class="nav-link" data-text="About">About</a>
+            <a href="#showreel" class="nav-link" data-text="Showreel">Showreel</a>
+            <a href="#services" class="nav-link" data-text="Services">Services</a>
+            <a href="#portfolio" class="nav-link" data-text="Portfolio">Portfolio</a>
+            <a href="#contact" class="nav-link" data-text="Contact">Contact</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg-lines">
+            <div class="bg-line"></div><div class="bg-line"></div><div class="bg-line"></div>
+            <div class="bg-line"></div><div class="bg-line"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Available for Freelance
+            </div>
+            <h1 class="hero-title">
+                <span class="title-line" data-delay="0">
+                    <span class="title-word">I Craft</span>
+                </span>
+                <span class="title-line" data-delay="1">
+                    <span class="title-word gradient-text">Visual Stories</span>
+                </span>
+                <span class="title-line" data-delay="2">
+                    <span class="title-word">& Motion</span>
+                    <span class="title-word outline-text">Magic</span>
+                </span>
+            </h1>
+            <p class="hero-subtitle">Video Editor & Motion Graphics Artist — turning raw footage into cinematic masterpieces with seamless transitions, dynamic typography, and captivating visual effects.</p>
+            <div class="hero-cta">
+                <a href="#showreel" class="btn btn-primary" id="heroCtaPrimary">
+                    <span class="btn-text">Watch Showreel</span>
+                    <span class="btn-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    </span>
+                </a>
+                <a href="#contact" class="btn btn-outline" id="heroCtaSecondary">
+                    <span class="btn-text">Let's Talk</span>
+                    <span class="btn-icon">→</span>
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" data-count="150">0</span><span class="stat-plus">+</span>
+                    <span class="stat-label">Projects Done</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="5">0</span><span class="stat-plus">+</span>
+                    <span class="stat-label">Years Experience</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="80">0</span><span class="stat-plus">+</span>
+                    <span class="stat-label">Happy Clients</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="glitch-container">
+                <div class="hero-video-frame">
+                    <div class="frame-corner top-left"></div>
+                    <div class="frame-corner top-right"></div>
+                    <div class="frame-corner bottom-left"></div>
+                    <div class="frame-corner bottom-right"></div>
+                    <div class="frame-scanlines"></div>
+                    <div class="frame-content">
+                        <div class="motion-graphic-demo" id="motionDemo">
+                            <svg viewBox="0 0 400 400" class="mg-svg">
+                                <defs>
+                                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#a855f7;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:1" />
+                                    </linearGradient>
+                                    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" style="stop-color:#f43f5e;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#a855f7;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <!-- Animated circles -->
+                                <circle cx="200" cy="200" r="120" fill="none" stroke="url(#grad1)" stroke-width="2" class="orbit-ring ring-1"/>
+                                <circle cx="200" cy="200" r="80" fill="none" stroke="url(#grad2)" stroke-width="1.5" class="orbit-ring ring-2"/>
+                                <circle cx="200" cy="200" r="40" fill="none" stroke="url(#grad1)" stroke-width="1" class="orbit-ring ring-3"/>
+                                <!-- Orbiting dots -->
+                                <circle cx="320" cy="200" r="6" fill="#a855f7" class="orbit-dot dot-1"/>
+                                <circle cx="280" cy="200" r="4" fill="#06b6d4" class="orbit-dot dot-2"/>
+                                <circle cx="240" cy="200" r="3" fill="#f43f5e" class="orbit-dot dot-3"/>
+                                <!-- Center element -->
+                                <polygon points="200,170 220,210 180,210" fill="url(#grad1)" class="center-play"/>
+                                <!-- Floating squares -->
+                                <rect x="100" y="100" width="15" height="15" fill="none" stroke="#a855f7" stroke-width="1" class="float-shape shape-1" rx="2"/>
+                                <rect x="280" y="80" width="10" height="10" fill="#06b6d4" opacity="0.6" class="float-shape shape-2" rx="1"/>
+                                <rect x="70" y="280" width="12" height="12" fill="none" stroke="#f43f5e" stroke-width="1" class="float-shape shape-3" rx="2"/>
+                                <rect x="310" y="300" width="8" height="8" fill="#a855f7" opacity="0.5" class="float-shape shape-4" rx="1"/>
+                                <!-- Lines -->
+                                <line x1="50" y1="150" x2="100" y2="150" stroke="#a855f7" stroke-width="1" opacity="0.3" class="deco-line line-1"/>
+                                <line x1="300" y1="320" x2="360" y2="320" stroke="#06b6d4" stroke-width="1" opacity="0.3" class="deco-line line-2"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator" id="scrollIndicator">
+            <span class="scroll-text">Scroll</span>
+            <div class="scroll-line">
+                <div class="scroll-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">// About Me</span>
+                <h2 class="section-title">The <span class="gradient-text">Creative Mind</span> Behind The Edits</h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-image-wrapper">
+                    <div class="about-image-frame">
+                        <div class="about-avatar">
+                            <div class="avatar-placeholder">
+                                <span class="avatar-letter">S</span>
+                                <div class="avatar-ring"></div>
+                            </div>
+                        </div>
+                        <div class="about-exp-badge">
+                            <span class="exp-number">5+</span>
+                            <span class="exp-text">Years of Creative Excellence</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <p class="about-text">Hey, I'm <strong>Subhadip</strong> — a passionate video editor and motion graphics artist who believes every frame tells a story. With 5+ years of experience, I specialize in transforming raw concepts into visually stunning narratives.</p>
+                    <p class="about-text">From cinematic color grading to complex motion graphics compositions, I bring creativity and technical precision to every project. My work spans music videos, commercials, social media content, and brand storytelling.</p>
+                    <div class="skills-grid">
+                        <div class="skill-card" data-skill="premiere">
+                            <div class="skill-icon">
+                                <svg viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="4" fill="#00005B"/><text x="20" y="26" text-anchor="middle" fill="#9999FF" font-size="14" font-weight="bold">Pr</text></svg>
+                            </div>
+                            <span class="skill-name">Premiere Pro</span>
+                            <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+                        </div>
+                        <div class="skill-card" data-skill="aftereffects">
+                            <div class="skill-icon">
+                                <svg viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="4" fill="#00005B"/><text x="20" y="26" text-anchor="middle" fill="#9999FF" font-size="14" font-weight="bold">Ae</text></svg>
+                            </div>
+                            <span class="skill-name">After Effects</span>
+                            <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+                        </div>
+                        <div class="skill-card" data-skill="davinci">
+                            <div class="skill-icon">
+                                <svg viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="4" fill="#1a1a2e"/><text x="20" y="26" text-anchor="middle" fill="#ff6b35" font-size="14" font-weight="bold">Dv</text></svg>
+                            </div>
+                            <span class="skill-name">DaVinci Resolve</span>
+                            <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+                        </div>
+                        <div class="skill-card" data-skill="cinema4d">
+                            <div class="skill-icon">
+                                <svg viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="4" fill="#1a1a2e"/><text x="20" y="26" text-anchor="middle" fill="#06b6d4" font-size="14" font-weight="bold">C4D</text></svg>
+                            </div>
+                            <span class="skill-name">Cinema 4D</span>
+                            <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+                        </div>
+                        <div class="skill-card" data-skill="blender">
+                            <div class="skill-icon">
+                                <svg viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="4" fill="#1a1a2e"/><text x="20" y="26" text-anchor="middle" fill="#f5792a" font-size="14" font-weight="bold">Bl</text></svg>
+                            </div>
+                            <span class="skill-name">Blender</span>
+                            <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
+                        </div>
+                        <div class="skill-card" data-skill="photoshop">
+                            <div class="skill-icon">
+                                <svg viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="4" fill="#001E36"/><text x="20" y="26" text-anchor="middle" fill="#31A8FF" font-size="14" font-weight="bold">Ps</text></svg>
+                            </div>
+                            <span class="skill-name">Photoshop</span>
+                            <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Showreel Section -->
+    <section class="section showreel-section" id="showreel">
+        <div class="container">
+            <div class="section-header center">
+                <span class="section-tag">// Showreel</span>
+                <h2 class="section-title">My <span class="gradient-text">Creative</span> Showreel</h2>
+                <p class="section-desc">A curated compilation of my best video editing and motion graphics work — from cinematic storytelling to dynamic visual effects.</p>
+            </div>
+            <div class="showreel-player">
+                <div class="player-frame">
+                    <div class="player-overlay" id="playerOverlay">
+                        <button class="play-btn" id="playBtn" aria-label="Play Showreel">
+                            <div class="play-btn-ring"></div>
+                            <div class="play-btn-ring ring-2"></div>
+                            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        </button>
+                        <span class="play-label">Play Showreel</span>
+                    </div>
+                    <div class="player-bg">
+                        <div class="reel-strip">
+                            <div class="reel-frame"></div>
+                            <div class="reel-frame"></div>
+                            <div class="reel-frame"></div>
+                            <div class="reel-frame"></div>
+                            <div class="reel-frame"></div>
+                            <div class="reel-frame"></div>
+                            <div class="reel-frame"></div>
+                            <div class="reel-frame"></div>
+                        </div>
+                    </div>
+                    <div class="player-controls">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 35%"></div>
+                        </div>
+                        <div class="controls-row">
+                            <div class="control-left">
+                                <span class="timecode">00:00:35:12</span>
+                            </div>
+                            <div class="control-center">
+                                <button class="ctrl-btn" aria-label="Rewind">⏪</button>
+                                <button class="ctrl-btn play" aria-label="Play">▶</button>
+                                <button class="ctrl-btn" aria-label="Fast Forward">⏩</button>
+                            </div>
+                            <div class="control-right">
+                                <span class="fps-badge">24fps</span>
+                                <span class="resolution-badge">4K</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section services-section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">// Services</span>
+                <h2 class="section-title">What I <span class="gradient-text">Bring</span> to the Table</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" id="serviceVideoEditing">
+                    <div class="service-number">01</div>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="6" y="10" width="36" height="28" rx="3"/><line x1="6" y1="18" x2="42" y2="18"/><line x1="6" y1="30" x2="42" y2="30"/><line x1="18" y1="10" x2="18" y2="38"/><line x1="30" y1="10" x2="30" y2="38"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Video Editing</h3>
+                    <p class="service-desc">Professional video editing with seamless cuts, dynamic pacing, and cinematic color grading that brings your vision to life.</p>
+                    <div class="service-tags">
+                        <span>Color Grading</span><span>Cutting</span><span>Pacing</span>
+                    </div>
+                </div>
+                <div class="service-card featured" id="serviceMotionGraphics">
+                    <div class="service-badge">Most Popular</div>
+                    <div class="service-number">02</div>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="3" fill="currentColor"/><line x1="24" y1="6" x2="24" y2="2"/><line x1="24" y1="46" x2="24" y2="42"/><line x1="6" y1="24" x2="2" y2="24"/><line x1="46" y1="24" x2="42" y2="24"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Motion Graphics</h3>
+                    <p class="service-desc">Eye-catching motion designs, animated logos, kinetic typography, and dynamic infographics that make your content unforgettable.</p>
+                    <div class="service-tags">
+                        <span>2D/3D</span><span>Typography</span><span>Infographics</span>
+                    </div>
+                </div>
+                <div class="service-card" id="serviceVFX">
+                    <div class="service-number">03</div>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M24 4L4 14L24 24L44 14Z"/><path d="M4 24L24 34L44 24"/><path d="M4 34L24 44L44 34"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Visual Effects</h3>
+                    <p class="service-desc">Compositing, green screen, particle effects, and CGI integration that seamlessly blends the real with the imagined.</p>
+                    <div class="service-tags">
+                        <span>Compositing</span><span>CGI</span><span>Particles</span>
+                    </div>
+                </div>
+                <div class="service-card" id="serviceColorGrading">
+                    <div class="service-number">04</div>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="20" cy="20" r="12"/><circle cx="28" cy="20" r="12"/><circle cx="24" cy="28" r="12"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Color Grading</h3>
+                    <p class="service-desc">Cinematic color palettes that set the mood, evoke emotion, and give your footage a professional, polished look.</p>
+                    <div class="service-tags">
+                        <span>LUTs</span><span>Cinematic</span><span>Mood</span>
+                    </div>
+                </div>
+                <div class="service-card" id="serviceSoundDesign">
+                    <div class="service-number">05</div>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M8 20v8"/><path d="M14 16v16"/><path d="M20 12v24"/><path d="M26 18v12"/><path d="M32 8v32"/><path d="M38 14v20"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Sound Design</h3>
+                    <p class="service-desc">Immersive audio mixing, sound effects, and music sync that adds depth and dimension to every visual element.</p>
+                    <div class="service-tags">
+                        <span>Mixing</span><span>SFX</span><span>Sync</span>
+                    </div>
+                </div>
+                <div class="service-card" id="serviceSocialMedia">
+                    <div class="service-number">06</div>
+                    <div class="service-icon">
+                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="12" y="4" width="24" height="40" rx="4"/><line x1="12" y1="12" x2="36" y2="12"/><line x1="12" y1="36" x2="36" y2="36"/><circle cx="24" cy="40" r="1.5" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Social Media Content</h3>
+                    <p class="service-desc">Scroll-stopping reels, stories, and short-form content optimized for Instagram, YouTube, and TikTok.</p>
+                    <div class="service-tags">
+                        <span>Reels</span><span>YouTube</span><span>TikTok</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="section portfolio-section" id="portfolio">
+        <div class="container">
+            <div class="section-header center">
+                <span class="section-tag">// Portfolio</span>
+                <h2 class="section-title">Selected <span class="gradient-text">Works</span></h2>
+            </div>
+            <div class="portfolio-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="motion">Motion Graphics</button>
+                <button class="filter-btn" data-filter="editing">Video Editing</button>
+                <button class="filter-btn" data-filter="vfx">VFX</button>
+                <button class="filter-btn" data-filter="commercial">Commercial</button>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item" data-category="motion" id="portfolioItem1">
+                    <div class="portfolio-card">
+                        <div class="portfolio-thumbnail">
+                            <div class="thumb-gradient grad-1"></div>
+                            <div class="thumb-overlay">
+                                <span class="thumb-play">▶</span>
+                            </div>
+                            <div class="thumb-shapes">
+                                <div class="t-shape t-circle"></div>
+                                <div class="t-shape t-square"></div>
+                                <div class="t-shape t-triangle"></div>
+                            </div>
+                        </div>
+                        <div class="portfolio-info">
+                            <span class="portfolio-cat">Motion Graphics</span>
+                            <h3 class="portfolio-title">Neon Pulse — Brand Intro</h3>
+                            <p class="portfolio-meta">After Effects • Cinema 4D</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="editing" id="portfolioItem2">
+                    <div class="portfolio-card">
+                        <div class="portfolio-thumbnail">
+                            <div class="thumb-gradient grad-2"></div>
+                            <div class="thumb-overlay">
+                                <span class="thumb-play">▶</span>
+                            </div>
+                            <div class="thumb-shapes">
+                                <div class="t-shape t-circle"></div>
+                                <div class="t-shape t-lines"></div>
+                            </div>
+                        </div>
+                        <div class="portfolio-info">
+                            <span class="portfolio-cat">Video Editing</span>
+                            <h3 class="portfolio-title">Urban Rhythms — Music Video</h3>
+                            <p class="portfolio-meta">Premiere Pro • DaVinci</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="vfx" id="portfolioItem3">
+                    <div class="portfolio-card">
+                        <div class="portfolio-thumbnail">
+                            <div class="thumb-gradient grad-3"></div>
+                            <div class="thumb-overlay">
+                                <span class="thumb-play">▶</span>
+                            </div>
+                            <div class="thumb-shapes">
+                                <div class="t-shape t-ring"></div>
+                                <div class="t-shape t-dots"></div>
+                            </div>
+                        </div>
+                        <div class="portfolio-info">
+                            <span class="portfolio-cat">Visual Effects</span>
+                            <h3 class="portfolio-title">Ethereal — Short Film VFX</h3>
+                            <p class="portfolio-meta">After Effects • Nuke</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="commercial" id="portfolioItem4">
+                    <div class="portfolio-card">
+                        <div class="portfolio-thumbnail">
+                            <div class="thumb-gradient grad-4"></div>
+                            <div class="thumb-overlay">
+                                <span class="thumb-play">▶</span>
+                            </div>
+                            <div class="thumb-shapes">
+                                <div class="t-shape t-square"></div>
+                                <div class="t-shape t-plus"></div>
+                            </div>
+                        </div>
+                        <div class="portfolio-info">
+                            <span class="portfolio-cat">Commercial</span>
+                            <h3 class="portfolio-title">Luxe Aura — Product Ad</h3>
+                            <p class="portfolio-meta">Premiere Pro • After Effects</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="motion" id="portfolioItem5">
+                    <div class="portfolio-card">
+                        <div class="portfolio-thumbnail">
+                            <div class="thumb-gradient grad-5"></div>
+                            <div class="thumb-overlay">
+                                <span class="thumb-play">▶</span>
+                            </div>
+                            <div class="thumb-shapes">
+                                <div class="t-shape t-wave"></div>
+                                <div class="t-shape t-circle"></div>
+                            </div>
+                        </div>
+                        <div class="portfolio-info">
+                            <span class="portfolio-cat">Motion Graphics</span>
+                            <h3 class="portfolio-title">Data Flow — Infographic</h3>
+                            <p class="portfolio-meta">After Effects • Illustrator</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="editing" id="portfolioItem6">
+                    <div class="portfolio-card">
+                        <div class="portfolio-thumbnail">
+                            <div class="thumb-gradient grad-6"></div>
+                            <div class="thumb-overlay">
+                                <span class="thumb-play">▶</span>
+                            </div>
+                            <div class="thumb-shapes">
+                                <div class="t-shape t-triangle"></div>
+                                <div class="t-shape t-lines"></div>
+                            </div>
+                        </div>
+                        <div class="portfolio-info">
+                            <span class="portfolio-cat">Video Editing</span>
+                            <h3 class="portfolio-title">Beyond Horizons — Travel Film</h3>
+                            <p class="portfolio-meta">Premiere Pro • DaVinci</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee / Ticker -->
+    <div class="marquee-section">
+        <div class="marquee-track">
+            <div class="marquee-content">
+                <span>VIDEO EDITING</span><span class="marquee-dot">✦</span>
+                <span>MOTION GRAPHICS</span><span class="marquee-dot">✦</span>
+                <span>COLOR GRADING</span><span class="marquee-dot">✦</span>
+                <span>VISUAL EFFECTS</span><span class="marquee-dot">✦</span>
+                <span>SOUND DESIGN</span><span class="marquee-dot">✦</span>
+                <span>3D ANIMATION</span><span class="marquee-dot">✦</span>
+                <span>VIDEO EDITING</span><span class="marquee-dot">✦</span>
+                <span>MOTION GRAPHICS</span><span class="marquee-dot">✦</span>
+                <span>COLOR GRADING</span><span class="marquee-dot">✦</span>
+                <span>VISUAL EFFECTS</span><span class="marquee-dot">✦</span>
+                <span>SOUND DESIGN</span><span class="marquee-dot">✦</span>
+                <span>3D ANIMATION</span><span class="marquee-dot">✦</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <span class="section-tag">// Get in Touch</span>
+                    <h2 class="section-title">Let's Create<br><span class="gradient-text">Something Amazing</span></h2>
+                    <p class="contact-desc">Have a project in mind? Let's discuss how we can bring your vision to life with stunning visuals and motion graphics.</p>
+                    <div class="contact-details">
+                        <a href="mailto:subhadip@example.com" class="contact-link" id="contactEmail">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 4L12 13L22 4"/></svg>
+                            </div>
+                            <div>
+                                <span class="contact-label">Email</span>
+                                <span class="contact-value">subhadip@example.com</span>
+                            </div>
+                        </a>
+                        <a href="#" class="contact-link" id="contactPhone">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            </div>
+                            <div>
+                                <span class="contact-label">Phone</span>
+                                <span class="contact-value">+91 XXXXX XXXXX</span>
+                            </div>
+                        </a>
+                        <a href="#" class="contact-link" id="contactLocation">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </div>
+                            <div>
+                                <span class="contact-label">Location</span>
+                                <span class="contact-value">Kolkata, India</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-btn" aria-label="YouTube" id="socialYoutube">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3 3 0 0 0-2.12-2.12C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.57A3 3 0 0 0 .5 6.19 31.25 31.25 0 0 0 0 12a31.25 31.25 0 0 0 .5 5.81 3 3 0 0 0 2.12 2.12C4.46 20.5 12 20.5 12 20.5s7.54 0 9.38-.57a3 3 0 0 0 2.12-2.12A31.25 31.25 0 0 0 24 12a31.25 31.25 0 0 0-.5-5.81zM9.55 15.5V8.5L15.8 12l-6.25 3.5z"/></svg>
+                        </a>
+                        <a href="#" class="social-btn" aria-label="Instagram" id="socialInstagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+                        </a>
+                        <a href="#" class="social-btn" aria-label="Behance" id="socialBehance">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 11c1.38 0 2.5-1.12 2.5-2.5S8.88 6 7.5 6H3v5h4.5zm0 2H3v5h4.5c1.38 0 2.5-1.12 2.5-2.5S8.88 13 7.5 13zM21 12.5c0-2.49-2.01-4.5-4.5-4.5S12 10.01 12 12.5s2.01 4.5 4.5 4.5c1.8 0 3.36-1.06 4.08-2.59h-2.08c-.45.59-1.17.97-2 .97-1.38 0-2.5-1.12-2.5-2.5h6.5c.02-.13.02-.25 0-.38zM14.5 11.5c.28-1.12 1.28-1.95 2.5-1.95s2.22.83 2.5 1.95h-5zM15 6h5v1.5h-5z"/></svg>
+                        </a>
+                        <a href="#" class="social-btn" aria-label="LinkedIn" id="socialLinkedin">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43c-1.14 0-2.07-.93-2.07-2.07s.93-2.07 2.07-2.07 2.07.93 2.07 2.07-.93 2.07-2.07 2.07zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.23 0z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="formName" placeholder=" " required>
+                            <label for="formName">Your Name</label>
+                            <div class="form-line"></div>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="formEmail" placeholder=" " required>
+                            <label for="formEmail">Email Address</label>
+                            <div class="form-line"></div>
+                        </div>
+                        <div class="form-group">
+                            <select id="formService" required>
+                                <option value="" disabled selected>Select a Service</option>
+                                <option value="video-editing">Video Editing</option>
+                                <option value="motion-graphics">Motion Graphics</option>
+                                <option value="vfx">Visual Effects</option>
+                                <option value="color-grading">Color Grading</option>
+                                <option value="sound-design">Sound Design</option>
+                                <option value="social-media">Social Media Content</option>
+                            </select>
+                            <div class="form-line"></div>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="formMessage" rows="4" placeholder=" " required></textarea>
+                            <label for="formMessage">Your Message</label>
+                            <div class="form-line"></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-submit" id="formSubmitBtn">
+                            <span class="btn-text">Send Message</span>
+                            <span class="btn-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                            </span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-bracket">&lt;</span>S<span class="logo-highlight">ubhadip</span><span class="logo-bracket">/&gt;</span>
+                    <p class="footer-tagline">Crafting Visual Stories & Motion Magic</p>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2026 Subhadip. All rights reserved.</p>
+                    <p class="footer-credit">Designed with 🎬 & ✨</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
